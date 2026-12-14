@@ -1,0 +1,75 @@
+﻿:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #1e3425;
+  background: #f8f7f0;
+  --green: #174934;
+  --line: #d6dbcc;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+main { width: min(1180px,100%); padding: 0 clamp(16px,4vw,54px) 3rem; margin: auto }
+.topbar,.account,.page-title { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.topbar { min-height:76px; border-bottom:1px solid var(--line); margin-bottom:clamp(20px,4vw,56px) }
+.brand { color:var(--green); font: bold 2.1rem Georgia,serif; letter-spacing:-.08em; text-decoration:none }
+.brand span { color:#ab482a }
+a { color:var(--green); text-underline-offset:.2em; font-weight:650 }
+p { line-height:1.55 }
+h1,h2,h3 { margin:0 0 .8rem; line-height:1.08 }
+h1,h2 { font-family:"DM Serif Text",Georgia,serif; font-weight:500; letter-spacing:-.035em }
+h1 { font-size:clamp(2.2rem,4vw,3.5rem) }
+h2 { font-size:clamp(1.6rem,3vw,2.35rem) }
+h3 { font-size:1.28rem }
+.auth-layout { display:grid; grid-template-columns:1.08fr 1fr; border-radius:22px; border:1px solid var(--line); overflow:hidden; background:white }
+.intro { background:#244d38; color:#fff9e9; position:relative; isolation:isolate; overflow:hidden; padding:clamp(2rem,4.4vw,4rem); min-height:540px }
+.intro h1 { font-size:clamp(3rem,5vw,5.2rem); max-width:9em; letter-spacing:-.055em }
+.intro p { max-width:33ch; font-size:1.1rem; color:#e1edde }
+.food-art { position:absolute; height:190px; width:370px; bottom:-40px; right:-28px; transform:rotate(-16deg); pointer-events:none }
+.food-art i { display:block; position:absolute; bottom:0; left:54px; width:148px; height:134px; border-radius:48% 49% 44% 45%; background:radial-gradient(ellipse at 32% 23%,#f78c58,#ce5434 63%,#af402b); transform:rotate(15deg) }
+.food-art i::before { content:""; position:absolute; left:37%; top:0; width:38%; height:30%; background:#647b36; clip-path:polygon(50% 40%,68% 0,58% 40%,100% 47%,62% 60%,74% 100%,48% 68%,11% 89%,32% 56%,0 35%) }
+.food-art i:nth-child(2) { left:174px; bottom:25px; transform:rotate(-23deg) scale(.9) }
+.food-art i:nth-child(3) { left:154px; bottom:-76px; transform:scale(1.1) }
+.auth-panel { align-self:center; padding:clamp(1.5rem,4.2vw,3.8rem) }
+.auth-panel h2 { font-size:2.5rem }
+.auth-panel form { margin-top:1.5rem }
+form { display:grid; gap:.85rem; max-width:40rem }
+label { display:grid; gap:.35rem; font-weight:650; font-size:.92rem }
+input,select,button { font:inherit; border-radius:8px }
+input,select { min-width:0; width:100%; padding:.75rem; border:1px solid #a4b2a6; color:inherit; background:#fff }
+button { border:0; font-weight:650; padding:.72rem 1.1rem; color:white; background:var(--green); cursor:pointer }
+button:hover { filter:brightness(1.12) }
+.secondary { background:#e8eee4; color:#244735 }
+button:disabled { opacity:.6; cursor:wait }
+:focus-visible { outline:3px solid #bd771d; outline-offset:3px }
+.password { display:flex; gap:.35rem; margin-top:-.55rem }
+.switch { margin-bottom:0 }
+.mode-note,small { color:#526453; font-size:.87rem }
+.mode-note { background:#f2f5ea; border-left:3px solid #83964b; padding:.7rem .85rem }
+.alert,[role=alert] { background:#fff0e8; color:#8b311c; padding:.75rem; border-radius:8px }
+.dashboard { display:grid; grid-template-columns:minmax(155px,200px) minmax(0,1fr); gap:clamp(1rem,4vw,4rem) }
+nav { display:grid; align-content:start; gap:.25rem }
+nav a { padding:.7rem .9rem; border-radius:8px; text-decoration:none }
+nav a:hover { background:#e7ece1 }
+nav a[aria-current] { color:white; background:var(--green) }
+.page-title { margin-bottom:1.5rem }
+.page-title h1 { margin:0 }
+.workspace { min-width:0 }
+article, .workspace > article { background:white; padding:1.25rem; border:1px solid var(--line); border-radius:14px; margin-bottom:.8rem; overflow-wrap:anywhere }
+.listing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:1rem; align-items:start }
+.listing-grid article { border-top:5px solid #9caf73; margin:0 }
+.listing-grid article form { border-top:1px solid var(--line); padding-top:1rem }
+.workspace details { margin:.8rem 0; border:1px solid var(--line); border-radius:9px; padding:.7rem .85rem; background:#f1f4e9 }
+summary { cursor:pointer; font-weight:650 }
+details[open]>summary { margin-bottom:.8rem }
+article button+button { margin-left:.4rem }
+@media(max-width:740px) {
+  .auth-layout,.dashboard { grid-template-columns:minmax(0,1fr) }
+  .topbar { min-height:60px; margin-bottom:1rem }
+  .intro { min-height:0; padding:1.4rem; padding-right:20%; }
+  .intro h1 { font-size:2.15rem; max-width:13em }
+  .intro p { margin:0; font-size:.95rem }
+  .food-art { transform:scale(.42) rotate(-16deg); transform-origin:right bottom; right:-48px; bottom:-12px; z-index:-1 }
+  .dashboard nav { display:flex; flex-wrap:wrap; gap:.2rem; border-bottom:1px solid var(--line); padding-bottom:.75rem }
+  nav a { font-size:.85rem; padding:.56rem }
+  .account span { max-width:28vw; overflow:hidden; text-overflow:ellipsis }
+  .page-title { align-items:start }
+}
