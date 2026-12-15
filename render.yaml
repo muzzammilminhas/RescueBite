@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rescuebite
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/mode
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24
+      - key: MONGODB_URI
+        sync: false
