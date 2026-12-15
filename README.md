@@ -55,3 +55,18 @@ Buyers and NGOs can review a business after collection or report an issue from t
 ## Checks
 
 `npm test` runs the HTTP integration tests against isolated replica sets, including change-stream delivery and dashboard reconciliation. `npm run build` produces the React bundle. Use `npm start` to serve the built bundle and API together.
+
+## Deploy for free
+
+The included [`render.yaml`](render.yaml) configures a free Render web service. Create a free MongoDB Atlas cluster first: this app needs a replica-set URI because it uses MongoDB transactions and change streams. In Atlas, create a database user and allow network access from `0.0.0.0/0` (Render's free service does not have a fixed outbound IP). Use a strong, unique database password; the IP rule does not make the database public without valid credentials.
+
+In the Atlas connection string, use `rescuebite` as the database name and URL-encode any special characters in the password. Push the deployment branch to your GitHub repository, then connect it to Render. Choose **New > Blueprint**, select the repository and deployment branch, and approve the blueprint. Enter the Atlas connection string when Render prompts for `MONGODB_URI`. The build and start commands, Node version, production cookie setting, and health check are configured in the blueprint. Do not configure a disk or use the local `.data/` database on Render; its filesystem is ephemeral.
+
+Create the first administrator once, from your computer, after Atlas is configured and before signing in. In PowerShell, set `MONGODB_URI` to the same Atlas connection string, then run:
+
+```powershell
+$env:MONGODB_URI = "your-private-atlas-connection-string"
+npm start -- --create-admin admin@example.org
+```
+
+Save the generated password privately and stop the local server with Ctrl+C. Do not add the connection string or generated password to source control, and do not run `--seed-demo` on the production database. Once Render finishes deploying, open its service URL and sign in with the administrator account. The free web service may sleep when idle and take a short time to wake up; use a paid always-on service if that is unsuitable.
