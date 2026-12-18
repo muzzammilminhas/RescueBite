@@ -6,7 +6,7 @@ import {connect,disconnect,Business,User,backfillRecentReviews} from './db.mjs';
 import {Review,Notice} from './community-models.mjs';
 import {Listing,Order,Impact} from './stock-models.mjs';
 import {nearbyListings,convertDue,closeMissedPickups} from './stock.mjs';
-import {seedDemo} from './demo.mjs';
+import {seedDemo,seedFoodCatalog} from './demo.mjs';
 
 test('course rehearsal on a fresh replica set',async t=>{
   await connect({temporary:true,monitorCommands:true});
@@ -15,7 +15,13 @@ test('course rehearsal on a fresh replica set',async t=>{
     if(server) await new Promise(resolve=>server.close(resolve));
     await disconnect();
   });
-  const {password,lunch,order,claim,bread}=await seedDemo();
+  const {password,lunch,order,claim,bread,foods}=await seedDemo();
+  await assert.rejects(seedDemo(),/Course demo accounts already exist in this database/);
+  assert.equal(foods.length,20);
+  assert.equal((await seedFoodCatalog()).length,0);
+  const visibleFoods=await nearbyListings({publicationStatus:'published',hidden:{$ne:true},expiresAt:{$gt:new Date()},
+    pickupEnd:{$gt:new Date()},convertAt:{$gt:new Date()},saleAvailable:{$gt:0}},33.7737646,72.7261016,10);
+  assert.ok(foods.every(food=>visibleFoods.some(row=>String(row._id)===String(food._id))));
   server=await new Promise(resolve=>{
     const listener=app.listen(0,'127.0.0.1',()=>resolve(listener));
   });

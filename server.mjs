@@ -31,8 +31,7 @@ try {
     app.use(express.static(resolve('dist')));
     app.get('/',(req,res) => res.sendFile(resolve('dist/index.html')));
   }
-  const host=process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';
-  const server = app.listen(Number(process.env.PORT || (demo?3100:3000)),host,() =>
+  const server = app.listen(Number(process.env.PORT || (demo?3100:3000)),'127.0.0.1',() =>
     console.log('RescueBite is running at http://127.0.0.1:'+server.address().port));
   const conversionTimer = setInterval(() => {
     Promise.all([convertDue(),closeMissedPickups()]).catch(err => console.error('Stock maintenance failed:',err.message));

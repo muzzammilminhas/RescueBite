@@ -2,6 +2,8 @@
 
 Run `npm run demo` in the project directory. Open **http://127.0.0.1:3100**. The terminal prints a new password shared by four fictional accounts for this run. Each launch starts a fresh temporary single-node MongoDB replica set, even if the regular app has a configured database. Stop it with Ctrl+C. Run `npm run demo:check` to rehearse the database checks separately.
 
+For a fuller walkthrough on the regular persistent database instead, run `npm run seed:showcase` once before starting the app normally. This adds linked synthetic records and prints a shared password for the showcase accounts. It includes a pending business applicant for the admin approval screen. It does not erase existing data and is safe to rerun. The smaller `npm run demo` fixture remains isolated and temporary.
+
 | Presenter role | Account | Starting data |
 |---|---|---|
 | Buyer | buyer@demo.test | One paid lunch-box order at PKR 150 |
@@ -9,11 +11,11 @@ Run `npm run demo` in the project directory. Open **http://127.0.0.1:3100**. The
 | Verified NGO | ngo@demo.test | Community Kitchen, two lunch boxes claimed, nearby alert area saved |
 | Administrator | admin@demo.test | Platform reports, organization verification and moderation |
 
-Use different browser profiles for simultaneous roles, or sign out between roles. Tabs in one profile share a login.
+Use different browser profiles for simultaneous roles, or use the initials in the top bar to sign out between roles. Tabs in one profile share a login.
 
 ## Live walkthrough
 
-1. **Show discovery as the buyer.** Open **Find food**, expand **Search filters and pickup map**, then open the location filter, enter latitude **33.77**, longitude **72.69** and radius **5 km**, then select **Find listings**. Lunch boxes appear. Off-campus lunch boxes are outside the radius. Closing-time bread also appears to buyers during its first three minutes. The map uses OpenStreetMap tiles from the internet.
+1. **Show discovery as the buyer.** Open **Find food**, select **Filters**, enable **Search around a location**, enter latitude **33.77**, longitude **72.69** and radius **5 km**, then select **Find listings**. Choose **Map** to see the pickup points. Lunch boxes appear. Off-campus lunch boxes are outside the radius. Closing-time bread also appears to buyers during its first three minutes. The map uses OpenStreetMap tiles from the internet.
 2. **Show one sale and one donation.** Open **My reservations** and get the code for the existing lunch order. Switch to the bakery and open **Pickup queue**. The lunch pickup window is already open. Enter the code for the buyer, then confirm the two-box Community Kitchen collection. Both can be completed during the first hour.
 3. **Reconcile the dashboard.** Open **Pickup impact**. With only those two collections, expect **two pickups, three boxes, PKR 150 recovered**. The ledger has two data rows. The classroom factors give **three estimated meals and 1.5 kg estimated CO₂ avoided**. The CSV includes the fictional basis. A repeated pickup cannot add another row.
 4. **Show automatic conversion.** Closing-time bread starts with three sale boxes and one donation box. Three minutes after launch, the unsold sale balance converts. With no bread reservations, refresh the NGO workspace to see **four donation boxes** and the nearby donation alert. Pickup starts ten minutes after launch. The timed batch can run while presenters demonstrate the lunch pickups.
