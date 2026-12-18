@@ -20,6 +20,8 @@ export async function connect({temporary=false,monitorCommands=false}={}) {
     uri = replica.getUri('rescuebite');
   }
   await mongoose.connect(uri,{monitorCommands});
+  await mongoose.connect(uri,{monitorCommands});
+  console.log("MongoDB URI:", uri);
   const hello = await mongoose.connection.db.admin().command({ hello: 1 });
   if (!hello.setName) throw new Error('MongoDB must be a replica set.');
   await Promise.all([User, Business, Charity, Session, Listing, Order, Claim, PickupCode, Impact,
