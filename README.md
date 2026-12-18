@@ -61,3 +61,18 @@ Food photos are illustrative. Saved listings are kept per account in this browse
 ## Checks
 
 `npm test` runs the HTTP integration tests against isolated replica sets, including change-stream delivery and dashboard reconciliation. `npm run build` produces the React bundle. Use `npm start` to serve the built bundle and API together.
+
+## Deploy for free
+
+The included [`render.yaml`](render.yaml) configures a free Render web service. This app needs a MongoDB replica set because it uses transactions and change streams. In Atlas, create a database user with only read/write access to the `rescuebite` database. Render free services have no fixed outbound IP, so Atlas must allow `0.0.0.0/0`; use a strong unique password.
+
+Use `rescuebite` as the database name in the Atlas connection string and URL-encode special characters in its password. Connect the GitHub repository and select the `deployment/render-free` branch in Render using **New > Blueprint**. Supply the connection string as the `MONGODB_URI` secret when prompted. The blueprint configures Node 24, the production build and start commands, and a health check. Do not configure a disk; Render free filesystems are ephemeral.
+
+Create the first administrator once from your computer, using the same private Atlas connection string in PowerShell:
+
+```powershell
+$env:MONGODB_URI = "your-private-atlas-connection-string"
+npm start -- --create-admin admin@example.org
+```
+
+Keep the generated password private. Do not run `--seed-demo` against production. The free Render service may sleep when idle and take a short time to wake up.
